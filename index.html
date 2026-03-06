@@ -8,7 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
 <!-- CRITICAL: Prevent browser scroll restoration -->
-<script>if(history.scrollRestoration){history.scrollRestoration='manual';}</script>
+<script>if(history.scrollRestoration){history.scrollRestoration='manual';}
+</script>
+
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -178,11 +180,78 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:ce
 .fhrt{font-size:4rem;display:block;margin-bottom:1.3rem;animation:hb 1.5s ease-in-out infinite;filter:drop-shadow(0 0 16px rgba(196,84,122,.5))}
 .fpoem{font-family:"Amiri",serif;font-size:clamp(1rem,4vw,1.45rem);color:rgba(212,168,87,.87);line-height:2.4;max-width:500px;margin:0 auto 1.6rem}
 .fsig{font-size:.8rem;color:rgba(245,213,224,.24);letter-spacing:.13em}
+
+/* ── AUDIO PLAYER ── */
+#audioBtn{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  z-index:200;
+  background:rgba(13,6,24,.85);
+  border:1px solid rgba(196,84,122,.4);
+  border-radius:50px;
+  padding:.55rem 1.4rem;
+  display:flex;align-items:center;gap:.6rem;
+  cursor:pointer;
+  backdrop-filter:blur(12px);
+  transition:all .3s;
+  color:rgba(245,213,224,.75);
+  font-family:"Tajawal",sans-serif;
+  font-size:.8rem;
+  box-shadow:0 4px 24px rgba(196,84,122,.15);
+  user-select:none;
+}
+#audioBtn:hover{
+  border-color:rgba(196,84,122,.7);
+  box-shadow:0 6px 30px rgba(196,84,122,.25);
+  color:var(--blush);
+}
+#audioBtn .abico{
+  font-size:1.1rem;
+  animation:none;
+  transition:transform .2s;
+}
+#audioBtn.playing .abico{
+  animation:audioSpin 3s linear infinite;
+}
+#audioBtn .abar{
+  display:flex;gap:3px;align-items:flex-end;height:16px;
+}
+#audioBtn .abar span{
+  width:3px;background:var(--rose);border-radius:2px;
+  animation:none;opacity:.4;
+}
+#audioBtn.playing .abar span{
+  opacity:1;
+}
+#audioBtn.playing .abar span:nth-child(1){animation:barDance .8s .0s ease-in-out infinite alternate}
+#audioBtn.playing .abar span:nth-child(2){animation:barDance .8s .15s ease-in-out infinite alternate}
+#audioBtn.playing .abar span:nth-child(3){animation:barDance .8s .3s ease-in-out infinite alternate}
+#audioBtn.playing .abar span:nth-child(4){animation:barDance .8s .45s ease-in-out infinite alternate}
+@keyframes barDance{from{height:3px}to{height:14px}}
+@keyframes audioSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+
 </style>
 </head>
 <body>
 
 <canvas id="stars"></canvas>
+
+  <div class="tapMsg">اضغطي لتبدأ أغنية عيد الميلاد 🎂</div>
+  <div class="tapSub">✦ هدية صوتية خاصة بكِ ✦</div>
+</div>
+
+<!-- AUDIO BUTTON -->
+<button id="audioBtn" aria-label="تشغيل/إيقاف الموسيقى">
+  <span class="abico">🎵</span>
+  <span id="audioLabel">🎂 Happy Birthday</span>
+  <div class="abar">
+    <span style="height:6px"></span>
+    <span style="height:10px"></span>
+    <span style="height:4px"></span>
+    <span style="height:8px"></span>
+  </div>
+</button>
+
 
 <div class="dots" id="dotsNav">
   <button class="dot on"  onclick="goS(0)"></button>
@@ -588,5 +657,254 @@ var secObs = new IntersectionObserver(function(entries){
 SECS.forEach(function(el){ if(el) secObs.observe(el); });
 </script>
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+(function(){
+  /* ════════════════════════════════════════════════════
+     BIRTHDAY AMBIENT ENGINE
+     Calm, long, birthday-flavored — no annoying beats
+     Starts on first user interaction (browser policy)
+  ════════════════════════════════════════════════════ */
+
+  var ctx=null, master=null, lpf=null, reverb=null;
+  var playing=false, started=false;
+  var timers=[], oscs=[];
+
+  var btn   = document.getElementById("audioBtn");
+  var label = document.getElementById("audioLabel");
+
+  /* ── frequency helper ── */
+  function hz(n,o){
+    var m={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
+    return 440*Math.pow(2,(m[n]-9+(o-4)*12)/12);
+  }
+
+  /* ── single soft tone with breathing LFO ── */
+  function tone(freq, t, attack, hold, release, vol){
+    if(!playing||!ctx) return;
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    var lfo=ctx.createOscillator(), lg=ctx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(freq*(1+(Math.random()-.5)*.0015), t);
+    lfo.type="sine"; lfo.frequency.value=0.07+Math.random()*.05;
+    lg.gain.value=vol*.08;
+    lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(master);
+    lfo.start(t); o.start(t);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol, t+attack);
+    g.gain.setValueAtTime(vol, t+attack+hold);
+    g.gain.linearRampToValueAtTime(0, t+attack+hold+release);
+    var end=t+attack+hold+release;
+    o.stop(end); lfo.stop(end);
+    oscs.push(o,lfo);
+  }
+
+  /* ── gentle piano-ish note (triangle + harmonics) ── */
+  function piano(freq, t, dur, vol){
+    if(!playing||!ctx) return;
+    [1, 2, 3].forEach(function(h,i){
+      var vols=[vol, vol*.18, vol*.06];
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type = h===1 ? "triangle" : "sine";
+      o.frequency.value=freq*h;
+      o.connect(g); g.connect(master);
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(vols[i], t+0.025);
+      g.gain.exponentialRampToValueAtTime(vols[i]*.4, t+0.3);
+      g.gain.linearRampToValueAtTime(0, t+dur);
+      o.start(t); o.stop(t+dur);
+      oscs.push(o);
+    });
+  }
+
+  /* ════════════════════════════════════════
+     MUSIC DATA
+     Key: G major (warm, celebratory, gentle)
+     Tempo: 58 BPM — very slow waltz feel
+     Structure:
+       Layer A — deep sine drones (always on)
+       Layer B — mid pad chords (slow changes)
+       Layer C — gentle piano melody (floats freely)
+     Total loop: ~96 seconds — feels endless
+  ════════════════════════════════════════ */
+
+  var BPM=58, B=60/BPM; // B≈1.034s per beat
+
+  /* LAYER A — drone basis, very soft */
+  var DRONES=[
+    [hz("G",2), 0, 96, 0.030],
+    [hz("D",3), 0, 96, 0.025],
+    [hz("G",3), 0, 96, 0.020],
+    [hz("B",3), 8, 80, 0.015],
+  ];
+
+  /* LAYER B — pad chords, slow 8-beat changes */
+  var PADS=[
+    // bar 1-2: G major (home, warm)
+    [hz("G",3),   0*B, 8*B, 0.042],
+    [hz("B",3),   0*B, 8*B, 0.038],
+    [hz("D",4),   0*B, 8*B, 0.035],
+    // bar 3-4: Em (gentle sadness/longing)
+    [hz("E",3),   8*B, 8*B, 0.040],
+    [hz("G",3),   8*B, 8*B, 0.036],
+    [hz("B",3),   8*B, 8*B, 0.032],
+    // bar 5-6: C major (lift, brightness)
+    [hz("C",4),  16*B, 8*B, 0.042],
+    [hz("E",4),  16*B, 8*B, 0.038],
+    [hz("G",4),  16*B, 8*B, 0.034],
+    // bar 7-8: D major (gentle tension)
+    [hz("D",3),  24*B, 8*B, 0.040],
+    [hz("F#",3), 24*B, 8*B, 0.036],
+    [hz("A",3),  24*B, 8*B, 0.032],
+    // bar 9-10: G major return
+    [hz("G",3),  32*B, 8*B, 0.044],
+    [hz("B",3),  32*B, 8*B, 0.040],
+    [hz("D",4),  32*B, 8*B, 0.036],
+    // bar 11-12: Am gentle
+    [hz("A",3),  40*B, 8*B, 0.040],
+    [hz("C",4),  40*B, 8*B, 0.036],
+    [hz("E",4),  40*B, 8*B, 0.032],
+    // bar 13-14: C to D transition
+    [hz("C",4),  48*B, 4*B, 0.038],
+    [hz("E",4),  48*B, 4*B, 0.034],
+    [hz("D",4),  52*B, 4*B, 0.038],
+    [hz("F#",4), 52*B, 4*B, 0.034],
+    // bar 15-16: G resolution — long
+    [hz("G",3),  56*B, 12*B, 0.046],
+    [hz("B",3),  56*B, 12*B, 0.042],
+    [hz("D",4),  56*B, 12*B, 0.038],
+    // bar 17-20: Em → C → G big pad
+    [hz("E",3),  68*B, 8*B, 0.042],
+    [hz("G",3),  68*B, 8*B, 0.038],
+    [hz("B",3),  68*B, 8*B, 0.034],
+    [hz("C",3),  76*B, 8*B, 0.042],
+    [hz("E",3),  76*B, 8*B, 0.038],
+    [hz("G",3),  76*B, 8*B, 0.036],
+    // bar 21-24: final G long resolve
+    [hz("G",3),  84*B, 12*B, 0.048],
+    [hz("D",4),  84*B, 12*B, 0.044],
+    [hz("G",4),  84*B, 12*B, 0.040],
+  ];
+
+  /* LAYER C — floating piano melody (slow, breathing) */
+  var MEL=[
+    // opening — gentle arrival
+    [hz("D",5),   2*B, B*3.5,  0.13],
+    [hz("B",4),   6*B, B*2.5,  0.11],
+    [hz("G",5),  10*B, B*4,    0.14],
+    [hz("E",5),  15*B, B*3,    0.12],
+    // middle rise
+    [hz("C",5),  20*B, B*2.5,  0.11],
+    [hz("D",5),  23*B, B*2,    0.12],
+    [hz("E",5),  26*B, B*3.5,  0.13],
+    [hz("G",5),  30*B, B*5,    0.15],
+    // gentle peak — birthday warmth
+    [hz("A",5),  36*B, B*4,    0.14],
+    [hz("G",5),  41*B, B*3,    0.13],
+    [hz("F#",5), 45*B, B*2.5,  0.12],
+    [hz("E",5),  48*B, B*4,    0.13],
+    // beautiful descend
+    [hz("D",5),  53*B, B*3,    0.12],
+    [hz("B",4),  57*B, B*2.5,  0.11],
+    [hz("C",5),  61*B, B*3,    0.12],
+    [hz("D",5),  65*B, B*5,    0.13],
+    // final float home
+    [hz("G",5),  72*B, B*5,    0.14],
+    [hz("E",5),  78*B, B*4,    0.13],
+    [hz("D",5),  83*B, B*3,    0.12],
+    [hz("B",4),  87*B, B*4,    0.11],
+    [hz("G",4),  92*B, B*5,    0.13],
+  ];
+
+  var LOOP_DUR = 96; // seconds
+
+  function scheduleLoop(t0){
+    // Layer A — drones
+    DRONES.forEach(function(d){
+      tone(d[0], t0+d[1], 2.5, d[2]-5, 2.5, d[3]);
+    });
+    // Layer B — pads
+    PADS.forEach(function(p){
+      tone(p[0], t0+p[1], 1.8, p[2]-3.6, 1.8, p[3]);
+    });
+    // Layer C — melody
+    MEL.forEach(function(m){
+      piano(m[0], t0+m[1], m[2], m[3]);
+    });
+    // schedule next loop
+    var t=setTimeout(function(){ if(playing) scheduleLoop(t0+LOOP_DUR); }, (LOOP_DUR-2)*1000);
+    timers.push(t);
+  }
+
+  /* ── Build audio chain ── */
+  function buildChain(){
+    master=ctx.createGain(); master.gain.value=0.85;
+
+    // Global low-pass — removes any possible harshness
+    lpf=ctx.createBiquadFilter();
+    lpf.type="lowpass"; lpf.frequency.value=2200; lpf.Q.value=0.3;
+
+    // Hall reverb — 3 delay lines
+    var d1=ctx.createDelay(2), d2=ctx.createDelay(2), d3=ctx.createDelay(2);
+    var fb1=ctx.createGain(), fb2=ctx.createGain();
+    var wet=ctx.createGain(), dry=ctx.createGain();
+    d1.delayTime.value=0.67; d2.delayTime.value=0.48; d3.delayTime.value=0.31;
+    fb1.gain.value=0.25; fb2.gain.value=0.20;
+    wet.gain.value=0.38; dry.gain.value=0.62;
+
+    master.connect(lpf);
+    lpf.connect(dry);   dry.connect(ctx.destination);
+    lpf.connect(d1);    d1.connect(fb1); fb1.connect(d2); d2.connect(fb2); fb2.connect(d3);
+    d1.connect(wet); d2.connect(wet); d3.connect(wet); wet.connect(ctx.destination);
+  }
+
+  function start(){
+    if(started) return;
+    started=true; playing=true;
+    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    buildChain();
+    scheduleLoop(ctx.currentTime+0.1);
+    btn.classList.add("playing");
+    label.textContent="إيقاف";
+  }
+
+  function stop(){
+    playing=false;
+    timers.forEach(function(t){clearTimeout(t);}); timers=[];
+    if(master){ master.gain.linearRampToValueAtTime(0, ctx.currentTime+2); }
+    setTimeout(function(){
+      oscs.forEach(function(o){try{o.stop();}catch(e){}});
+      oscs=[]; try{ctx.close();}catch(e){} ctx=null; master=null; started=false;
+    },2200);
+    btn.classList.remove("playing");
+    label.textContent="🎵";
+  }
+
+  /* ── Start on first ANY user interaction (browser autoplay policy) ── */
+  function onFirstInteraction(){
+    document.removeEventListener("click",   onFirstInteraction);
+    document.removeEventListener("touchstart", onFirstInteraction);
+    document.removeEventListener("scroll",  onFirstInteraction);
+    if(!started) start();
+  }
+  document.addEventListener("click",      onFirstInteraction, {once:true});
+  document.addEventListener("touchstart", onFirstInteraction, {once:true, passive:true});
+  document.addEventListener("scroll",     onFirstInteraction, {once:true, passive:true});
+
+  /* ── Button for manual stop/restart ── */
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(playing){ stop(); }
+    else {
+      started=false;
+      setTimeout(start, 2300);
+    }
+  });
+
+})();
+});
+</script>
+
 </body>
-</html>
