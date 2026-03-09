@@ -230,20 +230,27 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:ce
 @keyframes audioSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 
 
+
+/* Audio button attention pulse before first tap */
+#audioBtn:not(.playing){
+  animation: audioPulse 2.5s ease-in-out infinite;
+  border-color: rgba(212,168,87,.55);
+}
+@keyframes audioPulse{
+  0%,100%{box-shadow:0 4px 24px rgba(196,84,122,.15), 0 0 0 0 rgba(212,168,87,.4)}
+  50%{box-shadow:0 4px 24px rgba(196,84,122,.25), 0 0 0 8px rgba(212,168,87,0)}
+}
 </style>
 </head>
 <body>
 
 <canvas id="stars"></canvas>
 
-  <div class="tapMsg">اضغطي لتبدأ أغنية عيد الميلاد 🎂</div>
-  <div class="tapSub">✦ هدية صوتية خاصة بكِ ✦</div>
-</div>
 
 <!-- AUDIO BUTTON -->
-<button id="audioBtn" aria-label="تشغيل/إيقاف الموسيقى">
+<button id="audioBtn" aria-label="تشغيل الموسيقى">
   <span class="abico">🎵</span>
-  <span id="audioLabel">🎂 Happy Birthday</span>
+  <span id="audioLabel">شغّلي الموسيقى</span>
   <div class="abar">
     <span style="height:6px"></span>
     <span style="height:10px"></span>
@@ -275,8 +282,8 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:ce
         <div class="photo-lbl">جيسيكا</div>
       </div>
     </div>
-    <div class="h-title">كلّ عام وأنتِ حياتي وضوئي 💜</div>
-    <p class="h-sub">من خليل — بكلّ ما يحمله القلب</p>
+    <div class="h-title">كلّ عام وأنتِ  حبيبي حياتي اجمل الاميرات  💜</div>
+    <p class="h-sub">من خليل — بكلّ ما يحمله القلب من حب</p>
     <div class="h-emoji">🎂 ✨ 💜 🌸 🎉 💫 🎈</div>
     <div class="h-scroll">تصفّحي لتكتشفي</div>
   </div>
@@ -285,7 +292,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:ce
 <!-- ══ MAP ══ -->
 <section id="s2">
   <div class="wrap">
-    <div class="sec-t rv">خريطة قصّتنا</div>
+    <div class="sec-t rv">خريطة  قصّتنا الجميلة</div>
     <div class="sec-s rv">كل محطّة فيها لحظة لا تُنسى — اضغطي لتقرئي القصة كاملة</div>
     <div class="yr rv">2024</div>
     <div class="tl" id="tl2024"></div>
@@ -298,7 +305,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;align-items:ce
 <!-- ══ REASONS ══ -->
 <section id="s3">
   <div class="wrap">
-    <div class="sec-t rv">لماذا أُحبّكِ؟</div>
+    <div class="sec-t rv">لماذا أُحبّكِ وأموت بك؟</div>
     <div class="sec-s rv">أسباب حقيقية من لحظات حقيقية — اضغطي على كل بطاقة</div>
     <div class="divr rv"><div class="dl l"></div><div class="dg"></div><div class="dl"></div></div>
     <div class="rgrid" id="rg"></div>
@@ -397,22 +404,22 @@ document.addEventListener("click", function(e){
 ══════════════════════════════════════ */
 var D24 = [
   {em:"⛺", dt:"2 سبتمبر 2024", ti:"أوّل نظرة في المخيم",
-   st:"لم يكن مخطّطاً — مجرّد نظرة عابرة بدأت بها القصة كلّها. اللحظات الصغيرة التي لا نُخطّط لها هي التي تغيّر مسار الحياة. حين نُدرك لاحقاً أنّ كلّ شيء بدأ من هناك.",
+   st:"لم يكن مخطّطاً ولكنها خطة الله— مجرّد نظرة عابرة بدأت بها القصة كلّها. تلك اللحظات التي جذبتني لك وعرفتني ان قصص الأميرات موجودة على خذخ الارض وهنا بدأت الحكاية.",
    gd:false, sd:"R"},
   {em:"🤍", dt:"4 سبتمبر 2024", ti:"أوّل جلسة معاً",
-   st:"بعد يومين جلسنا معاً. كانت المحادثة سهلة كأنّنا نعرف بعضنا من زمن طويل. هكذا يبدأ الحبّ — بجلسة عادية تخرج منها وأنت تشعر بشيء لا تستطيع تسميته.",
+   st:"بعد يومين جلسنا معاً. أه خلال هذين اليومين كم كنت اشتهي هذا اللقاء , وأتت اللحظة ووضعت الخطة ونجحت ولكن الله قال تمهل ليس الان .",
    gd:false, sd:"L"},
   {em:"📱", dt:"8 سبتمبر 2024", ti:"أوّل رسالة إنستغرام",
-   st:"خطوة بسيطة كبيرة — إرسال أوّل رسالة. ذلك التردّد قبل الضغط على إرسال، وذلك الانتظار الذي يبدو أطول من عمر.",
+   st:"خطوة بسيطة كبيرة — إرسال أوّل رسالة. ذلك التردّد قبل الضغط على إرسال اول ريل، هل سترد؟ هل ستقبلني ؟ هل عنالك احد.",
    gd:false, sd:"R"},
   {em:"💬", dt:"11 نوفمبر 2024", ti:"أوّل رسالة واتساب",
-   st:"تحوّلنا من إنستغرام إلى واتساب — وهذا يعني شيئاً. الواتساب أقرب وأكثر خصوصية. قلنا لبعضنا ضمنياً: هذا ليس مجرّد تعارف عابر.",
+   st:"تحوّلنا من إنستغرام إلى واتساب — وهذا يعني شيئاً. الواتساب أقرب وأكثر خصوصية. قلنا لبعضنا ضمنياً: هذا ليس مجرّد تعارف عابر، نحن سنصبح اقرباء الان.",
    gd:false, sd:"L"},
   {em:"🫀", dt:"9 ديسمبر 2024", ti:"اعترف بمشاعره",
-   st:"الاعتراف بالحبّ يحتاج شجاعة — أن تضع قلبك في يد شخص لا تعرف ماذا سيفعل به. في 9 ديسمبر قال خليل ما كان يُخفيه طويلاً.",
+   st:"الاعتراف بالحبّ يحتاج شجاعة — أن تضع قلبك في يد شخص لا تعرف ماذا سيفعل به. في 9 ديسمبر قال خليل ما كان يُخفيه طويلاً ، فالان بات -صديقاً- 💚 .",
    gd:true, sd:"R"},
   {em:"❤️", dt:"31 ديسمبر 2024", ti:"بحبّك في ليلة رأس السنة",
-   st:"في آخر ليلة من العام، في لحظة انتقال بين عامين، قال لها: بحبّك. اختار تلك اللحظة بالذات ليبدأ العام الجديد بالصدق. وانتهى 2024 بأجمل اعتراف.",
+   st:"في آخر ليلة من العام، في لحظة انتقال بين عامين لبدأ بدايته الجديدة، قال لها: بحبّك. اختار تلك اللحظة بالذات ليبدأ العام الجديد بالحب. وانتهى 2024 بأجمل اعتراف.",
    gd:true, sd:"L"}
 ];
 
@@ -424,25 +431,25 @@ var D25 = [
    st:"الخلاف الأوّل دائماً اختبار. لكنّ جيسيكا قالت: امسح الدموع وخذ شهيقاً وافهمني. بدلاً من الهروب اختارا الفهم — وهذا الفرق بين علاقة تدوم وعلاقة تنتهي.",
    gd:false, sd:"L"},
   {em:"🎁", dt:"8 فبراير 2025", ti:"أوّل هديّة",
-   st:"الهديّة الأولى ليست عن ثمنها — بل عن أنّ شخصاً فكّر فيكِ وقرّر يُفرحكِ. تلك اللحظة حين تفتحين الهديّة وتشعرين أنّ أحداً يراكِ حقاً.",
+   st:"الهديّة الأولى ليست في قيمتها — بل عن أنّ شخصاً فكّر فيكِ وقرّر يُفرحكِ ويخطط ويرسل رسالة حب مادية عابرة المحطيات. تلك اللحظة حين تفتحين الهديّة وتشعرين أنّ أحداً يراكِ حقاً.",
    gd:false, sd:"R"},
   {em:"🌹", dt:"14 فبراير 2025", ti:"Ti amo — أوّل مرة",
-   st:"تعلّم خليل الإيطالية ليقول ما يشعر به. Ti amo في عيد الحبّ — ليست ترجمة بل مشاعر بُعثت بلغة بلده الجديد.",
+   st:" Ti amo في عيد الحبّ — ليست ترجمة بل مشاعر بُعثت بلغة بلده الجديد.",
    gd:true, sd:"L"},
   {em:"🙏", dt:"15 فبراير 2025", ti:"أوّل صلاة معاً",
-   st:"الصلاة معاً ليست مجرّد طقس — بل وثيقة روحية. حين يصلّي اثنان معاً لأوّل مرة يقولان لبعضهما: أنا موجود معكِ حتى في أعمق لحظاتي.",
+   st:"الصلاة معاً ليست مجرّد طقس — بل وثيقة روحية. حين يصلّي اثنان معاً لأوّل مرة يقولان لبعضهما: أنا موجود معكِ حتى في أعمق لحظاتي وليجتمع الله بين هذين الشخصين على اسمه.",
    gd:true, sd:"R"},
   {em:"📲", dt:"19 فبراير 2025", ti:"أوّل مكالمة فيديو",
    st:"رأيا بعضهما أخيراً وجهاً لوجه. في تلك اللحظة أدرك الاثنان أنّ ما يشعران به حقيقي وملموس.",
    gd:false, sd:"L"},
   {em:"💜", dt:"21 فبراير 2025", ti:"لون المحادثة بنفسجي",
-   st:"غيّرا لون محادثتهما إلى البنفسجي معاً — كأنّهما يُزيّنان بيتاً صغيراً في الفضاء. تفصيلة صغيرة تقول: هذا المكان لنا نحن فقط.",
+   st:"غيّرا لون محادثتهما إلى البنفسجي معاً — كأنّهما يُزيّنان بيتاً صغيراً في الفضاء. تفصيلة صغيرة تقول: هذا المكان لنا نحن فقط انه مكان اميرته.",
    gd:false, sd:"R"},
   {em:"🎮", dt:"14 أبريل 2025", ti:"أوّل مباراة PUBG",
-   st:"حتى في اللعب يكون معاً. ضحك وتنافس وربّما خلاف صغير. لكنّ الأجمل أنّ كل شيء يصبح أمتع مع الشخص الصحيح.",
+   st:"حتى في اللعب يكون معاً. ضحك وتنافس وربّما زيادة بالاكشن قليلا. لكنّ الأجمل أنّ كل شيء يصبح أمتع مع الشخص الصحيح حتى لو لم يمكن لاعبا ناجحا ببدايته.",
    gd:false, sd:"L"},
   {em:"💜", dt:"11 مايو 2025", ti:"قالت له: بحبّك",
-   st:"انتظر خليل هذه الكلمة بصبر وأمل. وفي 11 مايو قالتها جيسيكا لأوّل مرة. ثلاث كلمات غيّرت كلّ شيء — وأثبتت أنّ الانتظار كان يستحق كلّ دقيقة.",
+   st:"انتظر خليل هذه الكلمة كثيرا بقلبه . و قالتها جيسيكا لأوّل مرة. ثلاث كلمات غيّرت كلّ شيء — وأثبتت أنّ الانتظار كان يستحق كلّ دقيقة ولكن الانتظار الطويل جعل خليل لايعرف ان يرد بشكل صحيح عليها 😂.",
    gd:true, sd:"R"}
 ];
 
@@ -508,18 +515,18 @@ var REASONS = [
    d:"لو بدّي أروح كنت رحت — وأنتِ بقيتِ. ليس لأنّكِ مجبرة بل لأنّكِ أردتِ. وهذا يساوي كل قصائد الحبّ."},
   {n:"٤", t:"لأنّ حكمتكِ تُعلّمني",
    d:"ربنا بحط هيك أشخاص بطريقنا ليكونو دروس. علّمتيني كيف أرى الألم بعيون مختلفة وأحوّله لشيء يبني."},
-  {n:"٥", t:"لأنّ Ti amo منكِ غيّرت كل لغة",
-   d:"تعلّمتُ الإيطالية لأُعبّر ثم أدركتُ أنّ حروف Ti amo عاجزة عن استيعابكِ. أنتِ أعمق من كل لغة."},
+  {n:"٥", t:"لأنك أجمل شخص في هذا العالم",
+   d:"فكما أن النور لا يخبى كذلك جمالك ينور كل المكان. كا انحاء وتفصيل بك  . كل هذا الجمال داخلا وخارجا يستحق وقفة تأمل كل يوم عدة مرات  "},
   {n:"٦", t:"لأنّكِ تنتبهين لما لا يُرى",
-   d:"حين صحّحتِ اسمكِ في القصيدة أدركتُ أنّكِ تقرئين كلّ كلمة بقلبكِ. هذا شكل من أشكال الحبّ."},
+   d:"تحبين التفاصيل حتى في الحروف ولكني احب أن اخرب لك هذه المقدرات لكي تنتبهي الى تفاصيلي انا وفقط "},
   {n:"٧", t:"لأنّ صوتكِ وطنٌ في الغربة",
    d:"في جنوى بعيداً عن كل شيء، صوتكِ الوحيد الذي يجعلني أشعر أنّي لستُ وحيداً."},
   {n:"٨", t:"لأنّكِ صلّيتِ معي",
    d:"في 15 فبراير صلّينا معاً لأوّل مرة. أثبتت تلك اللحظة أنّ ما بيننا يتجاوز المسافات وكل تعريف عادي."},
   {n:"٩", t:"لأنّ قلبكِ يُعطي بلا حساب",
    d:"تقبّلتِ كلّ شيء حكيتُه، واعتبرتِ نفسكِ مكان أمان لي. هذا النوع من الحبّ نادر جداً."},
-  {n:"١٠", t:"لأنّكِ قلتِ بحبّك في 11 مايو",
-   d:"انتظرتُ تلك الكلمة بصبر وأمل. حين جاءت كانت إجابة لكل سؤال طرحتُه على نفسي."}
+  {n:"١٠", t:"لأنّنا لا نخجل من بعضنا",
+   d:"لأنني استطيع ان أقول لك اسراري ومخاوفي وسقطاتي وشهواتي بلا حكم وبلا خجل بل كمن يفهمني ويقبلني ويساعدني - هذه اندر  صفة في العالم"}
 ];
 var rg = document.getElementById("rg");
 for(var ri=0;ri<REASONS.length;ri++){
@@ -576,23 +583,23 @@ setInterval(function(){ showP((cp+1) % POEMS.length); }, 9000);
    MESSAGES  ← NO scrollIntoView on init
 ══════════════════════════════════════ */
 var MSGS = [
-  "في ليلة رأس السنة حين قلتُ لكِ بحبّك، لم أكن أُخبركِ فقط — كنتُ أُعلن لنفسي أنّي لن أخاف بعد اليوم من مشاعري.",
+  "في ليلة رأس السنة حين قلتُ لكِ بحبّك، لم أكن أُخبركِ فقط — كنتُ أُعلن لنفسي أنّي سلمت هذا القلب لمحتله دون مقاومة .",
   "حين قلتِ امسح الدموع وخذ شهيق وافهمني — أدركتُ أنّكِ الشخص الذي يُعلّمني كيف أكون إنساناً أفضل.",
-  "لو بدّي أروح كنت رحت — قلتِها في لحظة توتر لكنّها صارت أجمل جملة سمعتُها في حياتي.",
+  "لو بدّي روح كنت رحت — شعور داخلي مانو عم يخليني — قلتِها في لحظة توتر لكنّها صارت أجمل جملة سمعتُها في حياتي.",
   "حين غيّرنا لون المحادثة إلى البنفسجي شعرتُ كأنّنا نبني بيتاً صغيراً في الفضاء — مكاننا نحن فقط.",
   "مشانك أنت — ثلاث كلمات أقنعتني أنّ ما بيننا حقيقي بعيداً عن كل الأسباب.",
   "تعلّمتُ Ti amo من أجلكِ ثم أدركتُ أنّ كل لغات العالم لا تكفي لوصف ما أحمله.",
   "حين صلّينا معاً أحسستُ أنّ ما بيننا اكتمل بشيء أعلى من المشاعر — شيء يُشبه الاطمئنان.",
   "خلافنا الأوّل علّمني: الحبّ الحقيقي لا يخاف من الخلاف بل يجد طريقه للعودة.",
-  "أنتِ الشخص الوحيد الذي أريد أن أطبخ له — حتى لو سأتعلّم أقطع البصل جوانح لا مربّعات.",
+  "أنتِ الشخص الوحيد الذي أريد أن أطبخ له — وأقطع لك البصل بشكل اجنحة لا مربّعات.",
   "حين اشتقتُ لصوتكِ في الغربة عرفتُ أنّ الصوت يمكن أن يكون وطناً يحمله المرء في قلبه.",
-  "ربنا بحط هيك أشخاص بطريقنا ليكونو دروس — قلتِها لتُعزّيني وصارت أكثر كلمة أعود إليها.",
+  "ربنا بحط هيك أشخاص بطريقنا ليكونو دروس — قلتِها لتُعزّيني وصارت معلمتي التي أعود إليها.",
   "في عيد ميلادكِ أريد أن أُهديكِ وعداً: أن أبقى حاضراً بنفس القدر الذي بقيتِ فيه أنتِ.",
-  "أجمل ما في قصّتنا أنّها بدأت بنظرة في مخيّم ثم صارت صلاةً وخلافاً نُحسن التعافي منه.",
+  "  قصّتنا بدأت بنظرة في مخيّم وصارت خلاف يشفيه الصلاة والحب وستبقى هذه النظرات والحب ليشفي الخلافات والصعوبات .",
   "كلّ عام وأنتِ أكثر نضجاً وأعمق وأجمل — وأنا أشكر الله أنّه جعل طريقنا يلتقي.",
   "لا أعرف ماذا سيجلب الغد لكنّي أعرف: حين أفكّر في المستقبل وجهكِ هو أوّل ما يخطر ببالي.",
   "أجمل هديّة في حياتي لم تُلفَّف بورق — كانت لحظة رأيتكِ أوّل مرة في المخيم.",
-  "أحبّ 11 مايو — اليوم الذي أدركتُ فيه أنّ الانتظار كان يستحق كلّ دقيقة.",
+  "أحبك كل يوم أكثر وأكثر — وأعرف أن الانتظار يستحق كلّ دقيقة.",
   "أريدكِ أن تعرفي: أنتِ لستِ فصلاً في قصتي — أنتِ السبب الذي يجعل القصة تستحقّ أن تُحكى."
 ];
 
@@ -660,250 +667,121 @@ SECS.forEach(function(el){ if(el) secObs.observe(el); });
 
 <script>
 document.addEventListener("DOMContentLoaded", function(){
-(function(){
-  /* ════════════════════════════════════════════════════
-     BIRTHDAY AMBIENT ENGINE
-     Calm, long, birthday-flavored — no annoying beats
-     Starts on first user interaction (browser policy)
-  ════════════════════════════════════════════════════ */
+  var btn   = document.getElementById("audioBtn");
+  var label = document.getElementById("audioLabel");
+  if(!btn) return;
 
-  var ctx=null, master=null, lpf=null, reverb=null;
+  label.textContent = "شغّلي الموسيقى";
+
+  var ctx=null, master=null, lpf=null;
   var playing=false, started=false;
   var timers=[], oscs=[];
 
-  var btn   = document.getElementById("audioBtn");
-  var label = document.getElementById("audioLabel");
-
-  /* ── frequency helper ── */
   function hz(n,o){
     var m={C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
     return 440*Math.pow(2,(m[n]-9+(o-4)*12)/12);
   }
-
-  /* ── single soft tone with breathing LFO ── */
-  function tone(freq, t, attack, hold, release, vol){
+  function tone(freq,t,attack,hold,release,vol){
     if(!playing||!ctx) return;
-    var o=ctx.createOscillator(), g=ctx.createGain();
-    var lfo=ctx.createOscillator(), lg=ctx.createGain();
-    o.type="sine";
-    o.frequency.setValueAtTime(freq*(1+(Math.random()-.5)*.0015), t);
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    var lfo=ctx.createOscillator(),lg=ctx.createGain();
+    o.type="sine"; o.frequency.value=freq*(1+(Math.random()-.5)*.0015);
     lfo.type="sine"; lfo.frequency.value=0.07+Math.random()*.05;
-    lg.gain.value=vol*.08;
-    lfo.connect(lg); lg.connect(g.gain);
-    o.connect(g); g.connect(master);
-    lfo.start(t); o.start(t);
+    lg.gain.value=vol*.08; lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); g.connect(master); lfo.start(t); o.start(t);
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(vol, t+attack);
-    g.gain.setValueAtTime(vol, t+attack+hold);
-    g.gain.linearRampToValueAtTime(0, t+attack+hold+release);
+    g.gain.linearRampToValueAtTime(vol,t+attack);
+    g.gain.setValueAtTime(vol,t+attack+hold);
+    g.gain.linearRampToValueAtTime(0,t+attack+hold+release);
     var end=t+attack+hold+release;
-    o.stop(end); lfo.stop(end);
-    oscs.push(o,lfo);
+    o.stop(end); lfo.stop(end); oscs.push(o,lfo);
   }
-
-  /* ── gentle piano-ish note (triangle + harmonics) ── */
-  function piano(freq, t, dur, vol){
+  function piano(freq,t,dur,vol){
     if(!playing||!ctx) return;
-    [1, 2, 3].forEach(function(h,i){
-      var vols=[vol, vol*.18, vol*.06];
-      var o=ctx.createOscillator(), g=ctx.createGain();
-      o.type = h===1 ? "triangle" : "sine";
-      o.frequency.value=freq*h;
+    [[1,vol],[2,vol*.18],[3,vol*.06]].forEach(function(h){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=h[0]===1?"triangle":"sine"; o.frequency.value=freq*h[0];
       o.connect(g); g.connect(master);
       g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime(vols[i], t+0.025);
-      g.gain.exponentialRampToValueAtTime(vols[i]*.4, t+0.3);
-      g.gain.linearRampToValueAtTime(0, t+dur);
-      o.start(t); o.stop(t+dur);
-      oscs.push(o);
+      g.gain.linearRampToValueAtTime(h[1],t+0.025);
+      g.gain.exponentialRampToValueAtTime(h[1]*.4,t+0.3);
+      g.gain.linearRampToValueAtTime(0,t+dur);
+      o.start(t); o.stop(t+dur); oscs.push(o);
     });
   }
 
-  /* ════════════════════════════════════════
-     MUSIC DATA
-     Key: G major (warm, celebratory, gentle)
-     Tempo: 58 BPM — very slow waltz feel
-     Structure:
-       Layer A — deep sine drones (always on)
-       Layer B — mid pad chords (slow changes)
-       Layer C — gentle piano melody (floats freely)
-     Total loop: ~96 seconds — feels endless
-  ════════════════════════════════════════ */
-
-  var BPM=58, B=60/BPM; // B≈1.034s per beat
-
-  /* LAYER A — drone basis, very soft */
-  var DRONES=[
-    [hz("G",2), 0, 96, 0.030],
-    [hz("D",3), 0, 96, 0.025],
-    [hz("G",3), 0, 96, 0.020],
-    [hz("B",3), 8, 80, 0.015],
-  ];
-
-  /* LAYER B — pad chords, slow 8-beat changes */
+  var B=60/58;
+  var DRONES=[[hz("G",2),0,96,.030],[hz("D",3),0,96,.025],[hz("G",3),0,96,.020],[hz("B",3),8,80,.015]];
   var PADS=[
-    // bar 1-2: G major (home, warm)
-    [hz("G",3),   0*B, 8*B, 0.042],
-    [hz("B",3),   0*B, 8*B, 0.038],
-    [hz("D",4),   0*B, 8*B, 0.035],
-    // bar 3-4: Em (gentle sadness/longing)
-    [hz("E",3),   8*B, 8*B, 0.040],
-    [hz("G",3),   8*B, 8*B, 0.036],
-    [hz("B",3),   8*B, 8*B, 0.032],
-    // bar 5-6: C major (lift, brightness)
-    [hz("C",4),  16*B, 8*B, 0.042],
-    [hz("E",4),  16*B, 8*B, 0.038],
-    [hz("G",4),  16*B, 8*B, 0.034],
-    // bar 7-8: D major (gentle tension)
-    [hz("D",3),  24*B, 8*B, 0.040],
-    [hz("F#",3), 24*B, 8*B, 0.036],
-    [hz("A",3),  24*B, 8*B, 0.032],
-    // bar 9-10: G major return
-    [hz("G",3),  32*B, 8*B, 0.044],
-    [hz("B",3),  32*B, 8*B, 0.040],
-    [hz("D",4),  32*B, 8*B, 0.036],
-    // bar 11-12: Am gentle
-    [hz("A",3),  40*B, 8*B, 0.040],
-    [hz("C",4),  40*B, 8*B, 0.036],
-    [hz("E",4),  40*B, 8*B, 0.032],
-    // bar 13-14: C to D transition
-    [hz("C",4),  48*B, 4*B, 0.038],
-    [hz("E",4),  48*B, 4*B, 0.034],
-    [hz("D",4),  52*B, 4*B, 0.038],
-    [hz("F#",4), 52*B, 4*B, 0.034],
-    // bar 15-16: G resolution — long
-    [hz("G",3),  56*B, 12*B, 0.046],
-    [hz("B",3),  56*B, 12*B, 0.042],
-    [hz("D",4),  56*B, 12*B, 0.038],
-    // bar 17-20: Em → C → G big pad
-    [hz("E",3),  68*B, 8*B, 0.042],
-    [hz("G",3),  68*B, 8*B, 0.038],
-    [hz("B",3),  68*B, 8*B, 0.034],
-    [hz("C",3),  76*B, 8*B, 0.042],
-    [hz("E",3),  76*B, 8*B, 0.038],
-    [hz("G",3),  76*B, 8*B, 0.036],
-    // bar 21-24: final G long resolve
-    [hz("G",3),  84*B, 12*B, 0.048],
-    [hz("D",4),  84*B, 12*B, 0.044],
-    [hz("G",4),  84*B, 12*B, 0.040],
+    [hz("G",3),0*B,8*B,.042],[hz("B",3),0*B,8*B,.038],[hz("D",4),0*B,8*B,.035],
+    [hz("E",3),8*B,8*B,.040],[hz("G",3),8*B,8*B,.036],[hz("B",3),8*B,8*B,.032],
+    [hz("C",4),16*B,8*B,.042],[hz("E",4),16*B,8*B,.038],[hz("G",4),16*B,8*B,.034],
+    [hz("D",3),24*B,8*B,.040],[hz("F#",3),24*B,8*B,.036],[hz("A",3),24*B,8*B,.032],
+    [hz("G",3),32*B,8*B,.044],[hz("B",3),32*B,8*B,.040],[hz("D",4),32*B,8*B,.036],
+    [hz("A",3),40*B,8*B,.040],[hz("C",4),40*B,8*B,.036],[hz("E",4),40*B,8*B,.032],
+    [hz("C",4),48*B,4*B,.038],[hz("E",4),48*B,4*B,.034],[hz("D",4),52*B,4*B,.038],[hz("F#",4),52*B,4*B,.034],
+    [hz("G",3),56*B,12*B,.046],[hz("B",3),56*B,12*B,.042],[hz("D",4),56*B,12*B,.038],
+    [hz("E",3),68*B,8*B,.042],[hz("G",3),68*B,8*B,.038],[hz("B",3),68*B,8*B,.034],
+    [hz("C",3),76*B,8*B,.042],[hz("E",3),76*B,8*B,.038],[hz("G",3),76*B,8*B,.036],
+    [hz("G",3),84*B,12*B,.048],[hz("D",4),84*B,12*B,.044],[hz("G",4),84*B,12*B,.040]
   ];
-
-  /* LAYER C — floating piano melody (slow, breathing) */
   var MEL=[
-    // opening — gentle arrival
-    [hz("D",5),   2*B, B*3.5,  0.13],
-    [hz("B",4),   6*B, B*2.5,  0.11],
-    [hz("G",5),  10*B, B*4,    0.14],
-    [hz("E",5),  15*B, B*3,    0.12],
-    // middle rise
-    [hz("C",5),  20*B, B*2.5,  0.11],
-    [hz("D",5),  23*B, B*2,    0.12],
-    [hz("E",5),  26*B, B*3.5,  0.13],
-    [hz("G",5),  30*B, B*5,    0.15],
-    // gentle peak — birthday warmth
-    [hz("A",5),  36*B, B*4,    0.14],
-    [hz("G",5),  41*B, B*3,    0.13],
-    [hz("F#",5), 45*B, B*2.5,  0.12],
-    [hz("E",5),  48*B, B*4,    0.13],
-    // beautiful descend
-    [hz("D",5),  53*B, B*3,    0.12],
-    [hz("B",4),  57*B, B*2.5,  0.11],
-    [hz("C",5),  61*B, B*3,    0.12],
-    [hz("D",5),  65*B, B*5,    0.13],
-    // final float home
-    [hz("G",5),  72*B, B*5,    0.14],
-    [hz("E",5),  78*B, B*4,    0.13],
-    [hz("D",5),  83*B, B*3,    0.12],
-    [hz("B",4),  87*B, B*4,    0.11],
-    [hz("G",4),  92*B, B*5,    0.13],
+    [hz("D",5),2*B,B*3.5,.13],[hz("B",4),6*B,B*2.5,.11],[hz("G",5),10*B,B*4,.14],[hz("E",5),15*B,B*3,.12],
+    [hz("C",5),20*B,B*2.5,.11],[hz("D",5),23*B,B*2,.12],[hz("E",5),26*B,B*3.5,.13],[hz("G",5),30*B,B*5,.15],
+    [hz("A",5),36*B,B*4,.14],[hz("G",5),41*B,B*3,.13],[hz("F#",5),45*B,B*2.5,.12],[hz("E",5),48*B,B*4,.13],
+    [hz("D",5),53*B,B*3,.12],[hz("B",4),57*B,B*2.5,.11],[hz("C",5),61*B,B*3,.12],[hz("D",5),65*B,B*5,.13],
+    [hz("G",5),72*B,B*5,.14],[hz("E",5),78*B,B*4,.13],[hz("D",5),83*B,B*3,.12],
+    [hz("B",4),87*B,B*4,.11],[hz("G",4),92*B,B*5,.13]
   ];
-
-  var LOOP_DUR = 96; // seconds
 
   function scheduleLoop(t0){
-    // Layer A — drones
-    DRONES.forEach(function(d){
-      tone(d[0], t0+d[1], 2.5, d[2]-5, 2.5, d[3]);
-    });
-    // Layer B — pads
-    PADS.forEach(function(p){
-      tone(p[0], t0+p[1], 1.8, p[2]-3.6, 1.8, p[3]);
-    });
-    // Layer C — melody
-    MEL.forEach(function(m){
-      piano(m[0], t0+m[1], m[2], m[3]);
-    });
-    // schedule next loop
-    var t=setTimeout(function(){ if(playing) scheduleLoop(t0+LOOP_DUR); }, (LOOP_DUR-2)*1000);
-    timers.push(t);
+    DRONES.forEach(function(d){tone(d[0],t0+d[1],2.5,d[2]-5,2.5,d[3]);});
+    PADS.forEach(function(p){tone(p[0],t0+p[1],1.8,p[2]-3.6,1.8,p[3]);});
+    MEL.forEach(function(m){piano(m[0],t0+m[1],m[2],m[3]);});
+    timers.push(setTimeout(function(){if(playing)scheduleLoop(t0+96);},94000));
   }
 
-  /* ── Build audio chain ── */
   function buildChain(){
     master=ctx.createGain(); master.gain.value=0.85;
-
-    // Global low-pass — removes any possible harshness
-    lpf=ctx.createBiquadFilter();
-    lpf.type="lowpass"; lpf.frequency.value=2200; lpf.Q.value=0.3;
-
-    // Hall reverb — 3 delay lines
-    var d1=ctx.createDelay(2), d2=ctx.createDelay(2), d3=ctx.createDelay(2);
-    var fb1=ctx.createGain(), fb2=ctx.createGain();
-    var wet=ctx.createGain(), dry=ctx.createGain();
+    lpf=ctx.createBiquadFilter(); lpf.type="lowpass"; lpf.frequency.value=2200; lpf.Q.value=0.3;
+    var d1=ctx.createDelay(2),d2=ctx.createDelay(2),d3=ctx.createDelay(2);
+    var fb1=ctx.createGain(),fb2=ctx.createGain(),wet=ctx.createGain(),dry=ctx.createGain();
     d1.delayTime.value=0.67; d2.delayTime.value=0.48; d3.delayTime.value=0.31;
-    fb1.gain.value=0.25; fb2.gain.value=0.20;
-    wet.gain.value=0.38; dry.gain.value=0.62;
-
+    fb1.gain.value=0.25; fb2.gain.value=0.20; wet.gain.value=0.38; dry.gain.value=0.62;
     master.connect(lpf);
-    lpf.connect(dry);   dry.connect(ctx.destination);
-    lpf.connect(d1);    d1.connect(fb1); fb1.connect(d2); d2.connect(fb2); fb2.connect(d3);
+    lpf.connect(dry); dry.connect(ctx.destination);
+    lpf.connect(d1); d1.connect(fb1); fb1.connect(d2); d2.connect(fb2); fb2.connect(d3);
     d1.connect(wet); d2.connect(wet); d3.connect(wet); wet.connect(ctx.destination);
   }
 
   function start(){
     if(started) return;
-    started=true; playing=true;
-    ctx=new(window.AudioContext||window.webkitAudioContext)();
+    /* iOS Safari: new AudioContext() + resume() MUST be synchronous inside user gesture */
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
     buildChain();
-    scheduleLoop(ctx.currentTime+0.1);
+    started=true; playing=true;
+    scheduleLoop(ctx.currentTime+0.15);
     btn.classList.add("playing");
-    label.textContent="إيقاف";
+    label.textContent = "إيقاف ◼";
   }
 
   function stop(){
-    playing=false;
+    playing=false; started=false;
     timers.forEach(function(t){clearTimeout(t);}); timers=[];
-    if(master){ master.gain.linearRampToValueAtTime(0, ctx.currentTime+2); }
+    if(master) master.gain.linearRampToValueAtTime(0,ctx.currentTime+2);
     setTimeout(function(){
       oscs.forEach(function(o){try{o.stop();}catch(e){}});
-      oscs=[]; try{ctx.close();}catch(e){} ctx=null; master=null; started=false;
-    },2200);
+      oscs=[]; try{ctx.close();}catch(e){} ctx=null; master=null; lpf=null;
+    },2300);
     btn.classList.remove("playing");
-    label.textContent="🎵";
+    label.textContent="شغّلي الموسيقى";
   }
 
-  /* ── Start on first ANY user interaction (browser autoplay policy) ── */
-  function onFirstInteraction(){
-    document.removeEventListener("click",   onFirstInteraction);
-    document.removeEventListener("touchstart", onFirstInteraction);
-    document.removeEventListener("scroll",  onFirstInteraction);
-    if(!started) start();
-  }
-  document.addEventListener("click",      onFirstInteraction, {once:true});
-  document.addEventListener("touchstart", onFirstInteraction, {once:true, passive:true});
-  document.addEventListener("scroll",     onFirstInteraction, {once:true, passive:true});
-
-  /* ── Button for manual stop/restart ── */
   btn.addEventListener("click", function(e){
     e.stopPropagation();
-    if(playing){ stop(); }
-    else {
-      started=false;
-      setTimeout(start, 2300);
-    }
+    playing ? stop() : start();
   });
-
-})();
 });
 </script>
 
